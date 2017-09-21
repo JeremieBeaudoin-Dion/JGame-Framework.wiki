@@ -25,7 +25,6 @@ if (game is not running) {
 As so, the inputHandler takes any input from the user and then
 calls the actionHandler if necessary.
 
-The imageHandler updates the frame of the game and _gets()_ all
-objects to show on screen from the objectHandler.
+The [ImageHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ImageHandler-Class)updates the frame of the game and _gets()_ all objects to show on screen from the [ObjectHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ObjectHandler).
 
 These concepts are explained more in detail in each _handler_.
