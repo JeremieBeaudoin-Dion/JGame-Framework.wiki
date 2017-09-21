@@ -14,11 +14,13 @@ _handlers_ or not, depending on the implementation.
 The game loop is the main focus of this class and works mostly
 like this:
 
-`inputHandler.doInput();`
-`imageHandler.update(objectHandler.get());`
-`if (game is not running) {`
-`    exit thread;`
-`}`
+```
+inputHandler.doInput();
+imageHandler.update(objectHandler.get());
+if (game is not running) {
+    exit thread;
+}
+```
 
 As so, the inputHandler takes any input from the user and then
 calls the actionHandler if necessary.
