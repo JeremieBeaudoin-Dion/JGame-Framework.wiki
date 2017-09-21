@@ -2,7 +2,7 @@ Welcome to the Java-Game-Engine wiki!
 
 ## Packages
 
-core
+[core](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Core)
 
 actions
 
