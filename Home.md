@@ -6,7 +6,7 @@ Welcome to the Java-Game-Engine wiki!
 
 actions
 
-images
+[images](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Images)
 
 physicalObjects
 
