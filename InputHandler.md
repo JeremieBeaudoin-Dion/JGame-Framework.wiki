@@ -1,4 +1,4 @@
-The InputHandler uses instances of MouseHandler and KeyHandler to get input from the user and then send the correct action to the ActionHandler.
+The InputHandler uses instances of [MouseHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/MouseHandler) and [KeyHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/KeyHandler) to get input from the user and then send the correct action to the [ActionHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ActionHandler).
 
 Every frame, the method _doInput()_ should be called. Here the InputHandler will verify if any specific key is pressed and then send it to [ActionHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ActionHandler) in the form of an [Action](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Actions).
 
