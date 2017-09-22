@@ -9,11 +9,11 @@ They mostly share the fact that they are in the game loop.
 
 Game
 
-ImageHandler
+[ImageHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ImageHandler)
 
-ObjectHandler
+[ObjectHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ObjectHandler)
 
-ActionHandler
+[ActionHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ActionHandler)
 
 InputHandler
 
