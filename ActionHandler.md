@@ -1,4 +1,4 @@
-The ActionHandler recieves ActionEvents from the InputHandler and sends them to the correct class. 
+The ActionHandler recieves ActionEvents from the [InputHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/InputHandler) and sends them to the correct class. 
 
 This can be done in two ways. The one already implemented in the code works with [JavaReflexion](http://www.oracle.com/technetwork/articles/java/javareflection-1536171.html). It could also be done simply with a switch such as this:
 '''
