@@ -1,4 +1,4 @@
-## [Home](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki)
+### [Home](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki)
 
 # [Core](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Core)
 
