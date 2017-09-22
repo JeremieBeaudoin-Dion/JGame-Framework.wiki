@@ -4,10 +4,10 @@ Welcome to the Java-Game-Engine wiki!
 
 [core](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Core)
 
-actions
+[actions](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Actions)
 
 [images](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Images)
 
-physicalObjects
+[physicalObjects](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/PhysicalObjects)
 
 
