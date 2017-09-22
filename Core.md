@@ -7,7 +7,7 @@ They mostly share the fact that they are in the game loop.
 
 ## Core classes
 
-Game
+[Game](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Game)
 
 [ImageHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ImageHandler)
 
@@ -15,9 +15,9 @@ Game
 
 [ActionHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ActionHandler)
 
-InputHandler
+[InputHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/InputHandler)
 
-KeyHandler
+[KeyHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/KeyHandler)
 
-MouseHandler
+[MouseHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/MouseHandler)
 
