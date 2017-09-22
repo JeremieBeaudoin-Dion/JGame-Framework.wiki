@@ -1,6 +1,6 @@
-### [Home](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki)
+# [Home](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki)
 
-# [Core](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Core)
+## [Core](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Core)
 
 [Game](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Game)
 
@@ -16,11 +16,11 @@
 
 [MouseHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/MouseHandler)
 
-# [Images](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Images)
+### [Images](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Images)
 
-# [PhysicalObjects](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/PhysicalObjects)
+### [PhysicalObjects](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/PhysicalObjects)
 
-# [Actions](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Actions)
+### [Actions](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Actions)
 
 
 
