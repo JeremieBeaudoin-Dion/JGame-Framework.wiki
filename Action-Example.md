@@ -24,26 +24,17 @@ This should indeed implement Action which comes with 2 methods isDoable() and do
 Because I want the player to be only able to reload every 30 frames (half a second), I need to create a static variable in order to make sure any time a Reload action is created, it has the same values for the isDoable() method.
 
 ```
-private static int TIME_LEFT_BEFORE_NEXT_EVENT = 0;
-    private static int TIME_BETWEEN_EACH_EVENTS = 30;
-
-    public static void update() {
-        TIME_LEFT_BEFORE_NEXT_EVENT -= 1;
-
-        if (TIME_LEFT_BEFORE_NEXT_EVENT < 0) {
-            TIME_LEFT_BEFORE_NEXT_EVENT = 0;
-        }
-    }
+    private static final long TIME_BETWEEN_EACH_EVENTS = 30000; // 30 seconds
+    private static long TIME_LAST_CALLED = System.currentTimeMillis();
 
     @Override
     public boolean isDoable() {
-        return TIME_LEFT_BEFORE_NEXT_EVENT <= 0;
+        return System.currentTimeMillis() - TIME_LAST_CALLED >= TIME_BETWEEN_EACH_EVENTS;
     }
 
     @Override
     public ActionEvent doAction() throws NoSuchMethodException {
-        TIME_LEFT_BEFORE_NEXT_EVENT = TIME_BETWEEN_EACH_EVENTS;
-
+        TIME_LAST_CALLED = System.currentTimeMillis();
         return null;
     }
 ```
@@ -55,7 +46,7 @@ Now we need to create an ActionEvent in order to make the player Reload when the
 ```
 @Override
 public ActionEvent doAction() throws NoSuchMethodException {
-    TIME_LEFT_BEFORE_NEXT_EVENT = TIME_BETWEEN_EACH_EVENTS;
+    TIME_LAST_CALLED = System.currentTimeMillis();
 
     return new ActionEvent<Player>(Player.class, Player.class.getMethod("reload"));
 }
@@ -85,15 +76,9 @@ protected void handleActionEvent(ActionEvent actionEvent) throws InvocationTarge
             actionEvent.doAction(objectHandler.getPlayer());
 
         }
-    }
-
-public void updateAllActions() {
-    ReloadAction.update();
 }
 ```
 
 For the ActionEvent to work, it needs a reference to the Player object. In the handlerActionEvent() method, we do just that. We get the current Player object from the ObjectHandler and the ActionEvent does the rest.
-
-The ReloadAction also need to be updated every frame in order to keep track of the frames between each call.
 
 The action is now implemented in the framework. All there is to do is set just what the reload() method in the Player object does.
