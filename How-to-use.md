@@ -36,14 +36,13 @@ The update() method can also return PhysicalObjects. This can be ignored (by ret
 
 The vision of the InteractingPhysicalObject should be set in the Constructor.
 
+Last but not the least, the dispose() method inherited from the PhysicalObject class is necessary in order to destroy objects that are in game. It should return true whenever they are no longer needed in the game.
+
 
 ## ActionOfGamesHere
+[ActionExample](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Action-Example)
 
 The actions of the game are what makes the game dynamic. Two classes are already implemented and do not need to be changed much to work for any game. The example already gives a working actionOfGamesHere package that could be implemented without any change. If one would want a certain key or mouseEvent to create a desired action, this is where to implement it.
-
-Here is an example in order to show just what to do here. Let's say that I want the Player PhysicalObject to reload any time I press the "r" key. 
-
-### IN CONSTRUCTION (not finished...)
 
 This package has two important classes already implemented: InputHandler and ActionHandler. The InputHandler takes any input from the Keyboard or mouse and sends the right information to the ActionHandler. The ActionHandler already implements HandlerOfActions, and the only thing that should be implemented is the updateAllActions() method. In this method, any new Action should be called with the update() method. That's all there is to do here.
 
