@@ -39,7 +39,7 @@ The vision of the InteractingPhysicalObject should be set in the Constructor.
 Last but not the least, the dispose() method inherited from the PhysicalObject class is necessary in order to destroy objects that are in game. It should return true whenever they are no longer needed in the game.
 
 
-## ActionOfGamesHere
+## actionOfGamesHere
 [ActionExample](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Action-Example)
 
 The actions of the game are what makes the game dynamic. Two classes are already implemented and do not need to be changed much to work for any game. The example already gives a working actionOfGamesHere package that could be implemented without any change. If one would want a certain key or mouseEvent to create a desired action, this is where to implement it.
@@ -49,7 +49,7 @@ This package has two important classes already implemented: InputHandler and Act
 The actions package contain the desired actions. These should extend Action in order to work well. 
 
 
-## AddImagesHere
+## addImagesHere
 
 In addImagesHere, any classes that import images from file could be implemented here if desired. In the example, the addImagesHere package only has one class: ImageLoader. There is only one image for the whole example, so many classes were not necessary. 
 
