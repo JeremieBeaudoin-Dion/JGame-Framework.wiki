@@ -59,11 +59,11 @@ Now we need to create an ActionEvent in order to make the player Reload when the
 '''
 
 @Override
-    public ActionEvent doAction() throws NoSuchMethodException {
-        TIME_LEFT_BEFORE_NEXT_EVENT = TIME_BETWEEN_EACH_EVENTS;
+public ActionEvent doAction() throws NoSuchMethodException {
+    TIME_LEFT_BEFORE_NEXT_EVENT = TIME_BETWEEN_EACH_EVENTS;
 
-        return new ActionEvent<Player>(Player.class, Player.class.getMethod("reload"));
-    }
+    return new ActionEvent<Player>(Player.class, Player.class.getMethod("reload"));
+}
 
 '''
 
