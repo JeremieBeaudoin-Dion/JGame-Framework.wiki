@@ -1,4 +1,6 @@
-The Java-Game-Engine contains classes and packages useful when creating a new Java Game. See [HowToUse](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/How-to-use) for explanations and examples of how to use this framework. 
+The Java-Game-Engine contains classes and packages useful when creating a new Java Game. It is very easy to use and has many examples already to show just how to use it. 
+
+A basic knowledge of Object Oriented programming and of the Java language is necessary in order to use this framework. See [HowToUse](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/How-to-use) for explanations and examples.
 
 For more information on how it was made, here are links to the packages that compose the framework.
 
