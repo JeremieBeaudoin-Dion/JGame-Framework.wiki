@@ -1,4 +1,6 @@
-The Java-Game-Engine contains classes and packages useful when creating a new Java Game. It is divided in 4 packages (core, actions, images, physicalObjects).
+The Java-Game-Engine contains classes and packages useful when creating a new Java Game. See [HowToUse](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/How-to-use) for explanations and examples of how to use this framework. 
+
+For more information on how it was made, here are links to the packages that compose the framework.
 
 ## Packages
 
