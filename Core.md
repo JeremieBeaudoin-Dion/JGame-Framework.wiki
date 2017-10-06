@@ -11,6 +11,8 @@ They mostly share the fact that they are in the game loop.
 
 [ImageHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ImageHandler)
 
+[GameThread](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/GameThread)
+
 [ObjectHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ObjectHandler)
 
 [ActionHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ActionHandler)
