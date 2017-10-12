@@ -1,3 +1,5 @@
+This needs to be changed. A lot of refactoring was made recently
+
 # The _here packages
 
 First and foremost, when using this framework, the only classes that need to be changed are in a _Here package. These include the **actionOfGameHere**, **addGameObjectsHere**, **addGameThreadCreatorHere** and **addImagesHere**. These packages can be changed; they are mostly meant to give some direction when using the framework for the first time.
