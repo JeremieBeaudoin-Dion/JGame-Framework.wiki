@@ -12,7 +12,7 @@ Contains the main method, the game loop and all Handlers associated with the oth
 ### [coreActions](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Actions)
 Contains actions and gameThreads
 
-### [display](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Images)
+### [display](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/Display)
 Contains all images or shapes to be put on screen
 
 ### [physicalObjects](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/PhysicalObjects)
