@@ -11,15 +11,19 @@ They mostly share the fact that they are in the game loop.
 
 [ImageHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ImageHandler)
 
-[GameThread](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/GameThread)
 
-[ObjectHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ObjectHandler)
-
-[ActionHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ActionHandler)
-
-[InputHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/InputHandler)
 
 [KeyHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/KeyHandler)
 
 [MouseHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/MouseHandler)
 
+## threadObjects
+A sub-package of core that holds all necessary classes for any GameThread.
+
+[ActionHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ActionHandler)
+
+[GameThread](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/GameThread)
+
+[ObjectHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/ObjectHandler)
+
+[InputHandler](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/InputHandler)
