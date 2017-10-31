@@ -17,3 +17,11 @@ Contains all images or shapes to be put on screen
 
 ### [physicalObjects](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/PhysicalObjects)
 Contains definitions for all objects physically present in the game. (Has collision, a position, etc.)
+
+### collections
+Contains KeyMaps; useful implementations of the Java.Map that ensures that certain methods that would
+be destructive for the game are not used (example: clear())
+
+### exceptions
+Contains a few exceptions used by the core classes that extends RuntimeExceptions. This simplifies
+the code and is more descriptive.
