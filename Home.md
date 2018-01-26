@@ -1,19 +1,23 @@
+Welcome to the JavaGame-Framework! A sample of code made to simplify the creation of 2d games with java! Here is just how to use this framework. 
+
+First, download all the files and create a new project with the same structure. Only a few classes are needed to make a simple game. The Framework will create the instances according the the ruleset that will be created in the _here packages.
+
 # The _here packages
 
-First and foremost, when using this framework, the only classes that need to be changed are in a _Here package. These include the **addResourceLoaderHere** and **addGameObjectsHere**. These packages may be changed with caution.
-
-Any change of a class in one of the 4 core packages (core, coreActions, images or physicalObjects), is unnecessary.
+First and foremost, when using this framework, the only classes that need to be changed are in a _here packages. These include the **addResourceLoaderHere** and **addGameObjectsHere**. Any new sub-package can be made but changing the name of these packages is not recommended.
 
 ## addResourceLoaderHere
 This package contains all the ResourceLoaders and the GameInformation class. These resource loaders are called by the framework and will help with the creation of all game threads, all images or sound that will be used. Let's start with the GameInformation class.
 
-# GameInformation
-This contains all the information of the current game: the width and the height of the window, the name of the game, etc. Everything in here is pretty much self-explanatory except maybe for the START_GAME_ID. This here gives the indication to the class Game where to start the actual game. This will be the THREAD_ID of the first window that the player will interract with. Let's look more into this.
+### GameInformation
+This contains all the information of the current game: the width and the height of the window, the name of the game, etc. Everything in here is pretty much self-explanatory except maybe for the START_GAME_ID. This here gives the indication to the class Game where to start the actual game. This will be the THREAD_ID of the first window that the player will interact with. Let's look more into this.
 
-# GameThreadID
-This is an enumeration of all the THREAD_IDs of the game. A game_thread is an ensemble of actions, objects and inputs with which the player will interract at some time. Each thread will have its own ID, and the different ResourceLoaders will tell the Framework what to do with each. Let's think of these THREADS as different games that don't share any information in common. Each thread should work on its own.
+### GameThreadID
+This is an enumeration of all the THREAD_IDs of the game. A game_thread is an ensemble of actions, objects and inputs with which the player will interact at some time. Each thread will have its own ID, and the different ResourceLoaders will tell the Framework what to do with each. Let's think of these THREADS as different games that don't share any information in common. Each thread should work on its own. In fact, they are built on a stack, and only one game thread is updated at a point in time. Some example of IDs are "menu", "inAdventure" or "inCombat". 
 
-Let's say we want to build Pokémon. 
+### SoundLoader and MusicLoader
+
+
 
 
 (... still in construction ...)
