@@ -1,4 +1,4 @@
-# [Home](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/How-to-use)
+# [Home](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/Home)
 
 ## [engine](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki)
 
