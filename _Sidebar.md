@@ -1,6 +1,8 @@
-# [Home](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki)
+# [Home](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/How-to-use)
 
-## [Core](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Core)
+## [engine](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki)
+
+[core](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Core)
 
 [Game](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Game)
 
