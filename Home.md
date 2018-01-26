@@ -1,27 +1,72 @@
-The Java-Game-Engine contains classes and packages useful when creating a new Java Game. It is very easy to use and has many examples already to show just how to use it. 
+# The _here packages
 
-A basic knowledge of Object Oriented programming and of the Java language is necessary in order to use this framework. See [HowToUse](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/How-to-use) for explanations and examples.
+First and foremost, when using this framework, the only classes that need to be changed are in a _Here package. These include the **addResourceLoaderHere** and **addGameObjectsHere**. These packages may be changed with caution.
 
-For more information on how it was made, here are links to the packages that compose the framework.
+Any change of a class in one of the 4 core packages (core, coreActions, images or physicalObjects), is unnecessary.
 
-## Packages
+## addResourceLoaderHere
+This package contains all the ResourceLoaders and the GameInformation class. These resource loaders are called by the framework and will help with the creation of all game threads, all images or sound that will be used. Let's start with the GameInformation class.
 
-### [core](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Core)
-Contains the main method, the game loop and all Handlers associated with the other packages
+# GameInformation
+This contains all the information of the current game: the width and the height of the window, the name of the game, etc. Everything in here is pretty much self-explanatory except maybe for the START_GAME_ID. This here gives the indication to the class Game where to start the actual game. This will be the THREAD_ID of the first window that the player will interract with. Let's look more into this.
 
-### [coreActions](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Actions)
-Contains actions and gameThreads
+# GameThreadID
+This is an enumeration of all the THREAD_IDs of the game. A game_thread is an ensemble of actions, objects and inputs with which the player will interract at some time. Each thread will have its own ID, and the different ResourceLoaders will tell the Framework what to do with each. Let's think of these THREADS as different games that don't share any information in common. Each thread should work on its own.
 
-### [display](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/Display)
-Contains all images or shapes to be put on screen
+Let's say we want to build Pokémon. 
 
-### [physicalObjects](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/PhysicalObjects)
-Contains definitions for all objects physically present in the game. (Has collision, a position, etc.)
 
-### collections
-Contains KeyMaps; useful implementations of the Java.Map that ensures that certain methods that would
-be destructive for the game are not used (example: clear())
+(... still in construction ...)
 
-### exceptions
-Contains a few exceptions used by the core classes that extends RuntimeExceptions. This simplifies
-the code and is more descriptive.
+## addGameTheadCreatorHere
+The GameThreadCrator is the most Game-Dependent class. It will instanciate the Width and Height of the screen, the FPS, and all GameThreads. 
+
+A GameThread consists of an ObjectHandler and an ActionHandler. The ObjectHandler is instanciated with every desired PhysicalObject. It will update them and dispose of them if necessary. The ActionHandler handles Actions and sends them to the correct class. 
+
+The GameObject will store these GameThreads in a Stack<>. It will only update() and show on screen the most recent GameThread that was added. 
+
+These concepts are explained more thoroughly in the next paragraphs.
+
+## addGameObjectsHere
+Here are stored all useful objects that will be handled in the ObjectHandler. Their image representation and their behaviours should be set in the object itself. If the object is mostly a background or an object that doesn't have a specific behaviour, it should extend PhysicalObjects. Any object that will have a behaviour should extend InteractingPhysicalObject.
+
+### PhysicalObject
+PhysicalObjects have basic ObjectProperties (position, width, height, velocity) and the getImageObjects method which returns their representation on screen. The position of the PhysicalObjects is currently set to be different from the position of the images. An object can then have a position according to the game which is independent from the camera, or position of the screen, etc.
+
+The getImageObjects() returns one or many images (or shapes) that are sorted automatically in a TreeSet. When returning these images, they can consider the CameraObject's position or not. Some examples already show this. The getPositionAccordingToCamera() method is very useful to do just that.
+
+They also have the doClick() method. Objects can set up their behaviours when they are clicked by the mouse. If they want to interact with the GAME, they can return a ActionEvent.
+
+The PhysicalObjects can also use the method moveTo() to move at a desired Position. 
+
+If they want to interact with a precise PhysicalObject, they should extend InteractingPhysicalObject instead.
+
+### InteractingPhysicalObject
+If an object for example moves in a certain pattern and needs to collide with surrounding objects, it should extend the InteractingPhysicalObject class. 
+
+The first thing to consider is the update() method. This is called every frame and it is where the behaviour should be implemented. The update() method receives as an argument the surrounding objects according to the Vision of the InteractingPhysicalObject. An object with a larger Vision will slow the game down a bit, but could (for instance) shoot at those objects from far away or predict a path easily when deciding where to go.
+
+The update() method can also return PhysicalObjects. This can be ignored (by returning null) or can send multiple new objects to the ObjectHandler (it could return bullets, for example). 
+
+The vision of the InteractingPhysicalObject should be set in the Constructor.
+
+Last but not the least, the dispose() method inherited from the PhysicalObject class is necessary in order to destroy objects that are in game. It should return true whenever they are no longer needed in the game.
+
+
+## actionOfGamesHere
+[ActionExample](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki/Action-Example)
+
+The actions of the game are what makes the game dynamic. Two classes are already implemented and do not need to be changed much to work for any game. The example already gives a working actionOfGamesHere package that could be implemented without any change. If one would want a certain key or mouseEvent to create a desired action, this is where to implement it.
+
+This package has two important classes already implemented: InputHandler and ActionHandler. The InputHandler takes any input from the Keyboard or mouse and sends the right information to the ActionHandler. The ActionHandler already implements HandlerOfActions, and the only thing that should be implemented is the updateAllActions() method. In this method, any new Action should be called with the update() method. That's all there is to do here.
+
+The actions package contain the desired actions. These should extend Action in order to work well. 
+
+
+## addImagesHere
+
+In addImagesHere, any classes that import images from file could be implemented here if desired. In the example, the addImagesHere package only has one class: ImageLoader. There is only one image for the whole example, so many classes were not necessary. 
+
+The ImageLoader implements LoaderOfImages to inherit from a very useful method: toCompatibleImages(BufferedImage image). When loading an image from file, this method should be called to ensure that the BufferedImage is optimised for the computer running the game. This greatly increases performance. 
+
+
