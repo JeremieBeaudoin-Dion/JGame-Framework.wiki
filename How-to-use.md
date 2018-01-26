@@ -1,10 +1,22 @@
-This needs to be changed. A lot of refactoring was made recently
-
 # The _here packages
 
-First and foremost, when using this framework, the only classes that need to be changed are in a _Here package. These include the **actionOfGameHere**, **addGameObjectsHere**, **addGameThreadCreatorHere** and **addImagesHere**. These packages can be changed; they are mostly meant to give some direction when using the framework for the first time.
+First and foremost, when using this framework, the only classes that need to be changed are in a _Here package. These include the **addResourceLoaderHere** and **addGameObjectsHere**. These packages may be changed with caution.
 
 Any change of a class in one of the 4 core packages (core, coreActions, images or physicalObjects), is unnecessary.
+
+## addResourceLoaderHere
+This package contains all the ResourceLoaders and the GameInformation class. These resource loaders are called by the framework and will help with the creation of all game threads, all images or sound that will be used. Let's start with the GameInformation class.
+
+# GameInformation
+This contains all the information of the current game: the width and the height of the window, the name of the game, etc. Everything in here is pretty much self-explanatory except maybe for the START_GAME_ID. This here gives the indication to the class Game where to start the actual game. This will be the THREAD_ID of the first window that the player will interract with. Let's look more into this.
+
+# GameThreadID
+This is an enumeration of all the THREAD_IDs of the game. A game_thread is an ensemble of actions, objects and inputs with which the player will interract at some time. Each thread will have its own ID, and the different ResourceLoaders will tell the Framework what to do with each. Let's think of these THREADS as different games that don't share any information in common. Each thread should work on its own.
+
+Let's say we want to build Pokémon. 
+
+
+(... still in construction ...)
 
 ## addGameTheadCreatorHere
 The GameThreadCrator is the most Game-Dependent class. It will instanciate the Width and Height of the screen, the FPS, and all GameThreads. 
