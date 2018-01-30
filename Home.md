@@ -123,9 +123,35 @@ Boolean "isObstacle": Defines if other objects can pass through this one. This c
 BoundingArea: The BoundingArea will define the shape of the object, as well as its position. To create a "BoundingArea", we only need to provide a shape, or (int x, int y, int width, int height). 
 
 ### Defining the PhysicalObject
-public TreeSet<Displayable> getImageObjects(Position cameraPosition, ImageLoader imageLoader);
-public List<GameEvent> getAction();
-public boolean dispose();
+A PhysicalObject must implement these 3 methods:
+```
+public abstract List<GameEvent> getAction();
+public abstract boolean dispose();
+public abstract TreeSet<Displayable> getImageObjects(Position cameraPosition, ImageLoader imageLoader);
+```
+
+### getAction()
+This is where the objects can interact with the rest of the game! If we don't want our object to do anything particular, we could simply return null. But let's say we have a player who, when walking, makes a sound. We could have the following getAction() method:
+
+```
+public List<GameEvent> getAction() {
+    List<GameEvent> allEventsToTrigger = new LinkedList<>();
+
+    if (isWalking)
+    allEventsToTrigger.add(new GameEventPlaySound("walking")); 
+
+    return allEventsToTrigger;
+}
+```
+
+This could be used for pretty much anything but is mostly used to play sound, save game, or trigger a new Thread. For, let's say, doing damage to other objects, there is a more direct way to do so.
+
+### dispose()
+This method should return true if the object should be disposed (or destroyed). Warning! This cannot be undone! A replacement object can be created though.
+
+### getImageObjects()
+This method returns the visual representation of the PhysicalObject for the game to show. The JGameFramework helps with the display of images or shapes with the class Displayable.
+
 
 ### About the ImageLoader
 The ImageLoader implements LoaderOfImages to inherit from a very useful method: toCompatibleImages(BufferedImage image). When loading an image from a file, this method should be called to ensure that the BufferedImage is optimized for the computer running the game. This greatly increases performance. 
