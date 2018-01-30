@@ -95,7 +95,7 @@ So, this InputActionKeyMap takes 4 Maps as arguments: KeyboardPressed, KeyboardR
 The same can be done for mouse clicks, objects moving and etc. Do take the time to look at the example already implemented in the Framework. 
 
 
-## A little pause
+# A little pause
 From now on, we can talk about the core concepts of this Framework. Every detail of how the sounds are played, how the game is saved, how the Game reacts to keys being pressed is already handled by the framework. This simplifies the code greatly! So the programmer only needs to define WHAT is being done, not HOW. This is why these Loaders are so important: they define just WHAT is.
 
 Well... We are almost done!The only thing left to define is the PhysicalObject. And, by extension, the PhysicalObjectLoader.
