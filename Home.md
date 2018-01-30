@@ -37,8 +37,7 @@ There are two kinds of Actions right now: the basic action and the timed action.
 
 For the GameThread, the GameEvents define which method to call from which class, using a parameter. Let's look at the GameEventPlayMusic.
 
-`
-public GameEventPlayMusic(String musicID) {
+`public GameEventPlayMusic(String musicID) {
     super(GameThreadHandler.class, getPlaySoundMethod(), musicID);
 }
 
@@ -48,8 +47,7 @@ private static Method getPlayMusicMethod(){
     } catch (NoSuchMethodException e) {
         throw new ActionInvocationException("playMusic", GameThreadHandler.class, e.getMessage());
     }
-}
-`
+}`
 
 The super() GameEvent class handles all the details of calling the right method from the right class, all there is to do, is define which method from which class will do our desired action. Here, we only need to call the "playMusic()" method from the GameThreadHandler.class. This getPlayMusicMethod() does the trick. Note that the NoSuchMethodException must be handled. Here, we throw an ActionInvocationException(), a more descriptive exception for the programmer who might have misspelt the method. 
 
@@ -66,8 +64,7 @@ The ActionLoader is the Loader for all actions that are a result of PLAYER_INPUT
 
 So, let's say we want to play a sound everytime the player presses the letter "P" when in the menu. First, we would need to define the GameThreadID: "Menu". Then, when get("Menu") is called, we will return the right InputActionKeyMap. Our get method could like something like this:
 
-`
-public InputActionKeyMap get(GameThreadID gameThreadID){
+`public InputActionKeyMap get(GameThreadID gameThreadID){
 
     switch (gameThreadID){
         case Menu:
@@ -75,13 +72,11 @@ public InputActionKeyMap get(GameThreadID gameThreadID){
     }
 
     throw new IllegalArgumentException("The GameThreadID: " + gameThreadID + " is not implemented.");
-}
-`
+}`
 
 Now, we only need to implement this getMenu() method. 
 
-`
-private InputActionKeyMap getMenu(){
+`private InputActionKeyMap getMenu(){
     HashMap<Integer, Action> actionReleaseMap = new HashMap<>();
 
     try {
@@ -93,8 +88,7 @@ private InputActionKeyMap getMenu(){
     }
 
     return new InputActionKeyMap(actionPressedMap, null, null, null);
-}
-`
+}`
 
 So, this InputActionKeyMap takes 4 Maps as arguments: KeyboardPressed, KeyboardReleased, MousePressed and MouseReleased. For our example, we used the KeyboardPressed map (when a key is pressed) for the InputActionKeyMap. We defined our action with the KeyEvent.VK_P (which means the "P" key) and put it on the map. Therefore, every time this key is pressed, our sound will be played.
 
