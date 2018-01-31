@@ -118,7 +118,7 @@ Now, there are a lot of useful methods already implemented to help with, for exa
 ### super()
 Do note that a physical object is abstract. We must create our own classes and define their behaviours. When creating a child of a PhysicalObject, we only need to give 2 arguments: a "BoundingArea" and a boolean. 
 
-Boolean "isObstacle": Defines if other objects can pass through this one. This can be set to false for text or animated effects that do not need collision, but most objects will have a value of TRUE here.
+Boolean "isObstacle": Defines if other objects can pass through this one as well as if this object can pass through others. This can be set to false for text or animated effects that do not need collision, but most objects will have a value of TRUE here.
 
 BoundingArea: The BoundingArea will define the shape of the object, as well as its position. To create a "BoundingArea", we only need to provide a shape, or (int x, int y, int width, int height). 
 
@@ -152,38 +152,131 @@ This method should return true if the object should be disposed (or destroyed). 
 ### getImageObjects()
 This method returns the visual representation of the PhysicalObject for the game to show. The JGameFramework helps with the display of images or shapes with the class Displayable.
 
+A Displayable can be a shape, an image or a text. They are pretty self-explanatory; it needs a position on the screen and a Depth. The Depth is an enumeration with 3 current values: background, foreground and floating. The Displayables will be shown on screen using this order.
+
+Because these Displayables can have a different position from the PhysicalObject, we can have a game that is as big or as small as we want, and a Camera that moves to display these objects. More details will be given about the camera later, but do note that the getImageObjects() method provides the Position of the current Camera as well as the ImageLoader.
+
+The PhysicalObject can ignore this camera (if it is, for example, a UI element) or return the value of the images according to that position. There are multiple useful methods already implemented in PhysicalObject to help with this, such as:
+
+```Position getPositionAccordingToCamera(Position cameraPosition) ```
+
+or
+
+```BoundingArea getAreaAccordingToCamera(cameraPosition)```
+
+If the PhysicalObject is represented by a shape already provided in the super(BoundingArea), the second method is really useful. If the PhysicalObject is otherwise represented by an image, the first one can be used.
+
+The Example_Wall object already implemented shows a very easy to return an image that is its direct representation on the screen according to the Camera.
+
+```
+public TreeSet<Displayable> getImageObjects(Position cameraPosition, ImageLoader imageLoader) {
+    TreeSet<Displayable> screenRepresentation = new TreeSet<>();
+
+    screenRepresentation.add(new DisplayableShapeOutline(Displayable.Depth.FOREGROUND,
+            getAreaAccordingToCamera(cameraPosition), color));
+
+    return screenRepresentation;
+}
+```
+
+Note that this method can be defined to return many Displayables who do not need to be the exact value of the BoundingArea. It is mostly useful to have a BoundingArea which is the same as the object for collisions, but sky is the limit here. (If a character has a cape that does not count in its physical shape, that should not collide with walls, for example, or if text needs to be added to an object).
+
+### Representing PhysicalObjects with images
+Another interesting thing about the getImageObjects() is the fact that it provides the ImageLoader. This might seem counter-intuitive, but in order to "Save" and "Load" the game efficiently the images cannot be written on a file. The PhysicalObjects cannot then have themselves the reference to their image representation but can get them from the ImageLoader every frame.
+
+This ImageLoader then should return the desired images with any key designed by the programmer. An Enum can be create for more robustness of the code. Here is an example of a getImageObject() with an image:
+
+```
+public TreeSet<Displayable> getImageObjects(Position cameraPosition, ImageLoader imageLoader) {
+    TreeSet<Displayable> myImageRepresentation = new TreeSet<>();
+
+    Position positionOnScreen = getPositionAccordingToCamera(cameraPosition);
+
+    Image myImage = imageLoader.getImageExample();
+
+    myImageRepresentation.add(new DisplayableImage(positionOnScreen, Displayable.Depth.BACKGROUND, myImage));
+
+    return myImageRepresentation;
+}
+```
+
+Once again, many shapes or texts can be added to this representation. They only need to be 
 
 ### About the ImageLoader
 The ImageLoader implements LoaderOfImages to inherit from a very useful method: toCompatibleImages(BufferedImage image). When loading an image from a file, this method should be called to ensure that the BufferedImage is optimized for the computer running the game. This greatly increases performance. 
 
+The getImage() methods are up to the programmer. This class is very flexible but needs to be provided to the Framework for it to work.
 
+### Back to the PhysicalObjectLoader
+This Loader is very close to any other Loader but needs to provide the Camera. If there is no need for a Camera, the CameraStill implementation can simply be provided in the getCamera() method. In the example, there are different cameras depending on the ThreadId to show the difference between the two. A menu doesn't really need a moving camera, for example.  
 
-(... still in construction ...)
+In the example, there is a Player PhysicalObject. This example shows just how easy it is to have objects which are shared by GameThreads.
 
-# Depreciated!
-There has been some major changes recently to simplify the use of the framework. This section is about to be reworked.
+## More complex PhysicalObjects
+The previous sections cover all the basics of the JGameEngine. This how-to guide will show some other implementations of the PhysicalObject, which helps with moving them, updating them, etc. 
 
-## addGameObjectsHere
-Here are stored all useful objects that will be handled in the ObjectHandler. Their image representation and their behaviours should be set in the object itself. If the object is mostly a background or an object that doesn't have a specific behaviour, it should extend PhysicalObjects. Any object that will have a behaviour should extend InteractingPhysicalObject.
+Do note that these implementations are not mandatory, but very useful. 
 
-### PhysicalObject
-PhysicalObjects have basic ObjectProperties (position, width, height, velocity) and the getImageObjects method which returns their representation on screen. The position of the PhysicalObjects is currently set to be different from the position of the images. An object can then have a position according to the game which is independent from the camera, or position of the screen, etc.
+### MouseInteractingPhysicalObject
+If any objects need to be "clicked on" this Interface ensures that all the necessary methods are implemented when the object is clicked. 
 
-The getImageObjects() returns one or many images (or shapes) that are sorted automatically in a TreeSet. When returning these images, they can consider the CameraObject's position or not. Some examples already show this. The getPositionAccordingToCamera() method is very useful to do just that.
+```
+public void doLeftMouseReleased(Position mousePositionCollidingWithObject);
+public void doLeftMousePressed(Position mousePositionCollidingWithObject);
+public void doRightMouseReleased(Position mousePositionCollidingWithObject);
+public void doRightMousePressed(Position mousePositionCollidingWithObject);
+```
 
-They also have the doClick() method. Objects can set up their behaviours when they are clicked by the mouse. If they want to interact with the GAME, they can return a ActionEvent.
+All the mouse position and clicking is already in the Framework. The only thing that needs to be implemented is what the PhysicalObject should when the mouse clicks it or releases while hovering over it.
 
-The PhysicalObjects can also use the method moveTo() to move at a desired Position. 
+The Example_Button shows what to do when a button makes a switch between GameThreads:
 
-If they want to interact with a precise PhysicalObject, they should extend InteractingPhysicalObject instead.
+```
+@Override
+public void doLeftMouseReleased(Position mousePositionCollidingWithObject) {
+    actionToDo = new GameThreadEventNew(GameThreadID.Level1);
+}
+```
 
-### InteractingPhysicalObject
-If an object for example moves in a certain pattern and needs to collide with surrounding objects, it should extend the InteractingPhysicalObject class. 
+### PhysicalObjectUpdating
+Every frame, the method update() will be called on all PhysicalObjectUpdating. This is very useful to create animated objects or a trap which is activated every few frames. As seen in the documentation:
 
-The first thing to consider is the update() method. This is called every frame and it is where the behaviour should be implemented. The update() method receives as an argument the surrounding objects according to the Vision of the InteractingPhysicalObject. An object with a larger Vision will slow the game down a bit, but could (for instance) shoot at those objects from far away or predict a path easily when deciding where to go.
+```
+ * A type of physical object that will interact with its
+ * surroundings.
+ *
+ * This particular PhysicalObject has vision of its surroundings
+ *
+ * The deltaValue is how fast the current frame is going in
+ * comparison with the desired FPS. To be precise, every
+ * variable that is made in time should be multiplied by the
+ * deltaValue
+```
 
-The update() method can also return PhysicalObjects. This can be ignored (by returning null) or can send multiple new objects to the ObjectHandler (it could return bullets, for example). 
+We can see that this update() method provides every PhysicalObject that is within the vision of the PhysicalObjectUpdating. There are 2 current implementations of Vision; a circle and a square. The vision is an area which represents what object this one should interact with. The minimum useful vision should not be smaller than the object itself.
 
-The vision of the InteractingPhysicalObject should be set in the Constructor.
+See the Example_Trap for an example of an object which kills the Player when it touches the trap. And the CameraFollowingPlayer only needs to update its location every time update() is called to keep the player at the center of the screen!
 
-Last but not the least, the dispose() method inherited from the PhysicalObject class is necessary in order to destroy objects that are in game. It should return true whenever they are no longer needed in the game.
+### PhysicalObjectMoving
+This is a useful implementation of methods which help with moving object. This can be customized by creating a custom Velocity object. 
+
+This object implements the PhysicalObjectUpdating, so it has that update() method. Plus, this object should provide a Velocity; a definition of what the object should do, if a direction has been added to the MovingOrders.
+
+The Player object is a good example of the implementation of PhysicalObjectMoving. As it is, the ActionLoader binds the arrow keys to "add" or "remove" moving orders. That is the only bit of code needed for the player to move and for all the collisions with the Example_Wall.
+
+```
+// When pushed, the actions are done
+Action playerGoingUp = new Action(new GameEvent<>(Player.class, Player.class.getMethod("addToMovingOrders", 
+                                  Velocity.Direction.class), Velocity.Direction.UP));
+actionPushMap.put(KeyEvent.VK_UP, playerGoingUp);
+
+// When released, the actions are removed.
+Action playerNotUp = new Action(new GameEvent<>(Player.class, Player.class.getMethod("removeToMovingOrders", 
+                                Velocity.Direction.class), Velocity.Direction.UP));
+actionReleaseMap.put(KeyEvent.VK_UP, playerNotUp);
+```
+
+## The end
+Well, here we are! This is all the bit of code needed to use the Framework. A lot of things are done in the background, just focus on WHAT is being done, not HOW. 
+
+I am currently working on a full game using this Framework. I hope this will provide more examples of how to use it to its full potential. I will also implement more visions and velocities in the future to help with creating more diverse gameplay.
