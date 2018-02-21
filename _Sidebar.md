@@ -2,7 +2,7 @@
 
 ## [engine](https://github.com/JeremieBeaudoin-Dion/Java-Game-Engine/wiki)
 
-# [Updates]
+# [Updates](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/Updates)
 
 ## [resize](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/Resize)
 
