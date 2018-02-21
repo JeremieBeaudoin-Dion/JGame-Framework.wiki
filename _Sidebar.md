@@ -4,7 +4,7 @@
 
 # [Updates]
 
-## [resize]
+## [resize](https://github.com/JeremieBeaudoin-Dion/JGame-Framework/wiki/Resize)
 
 
 
