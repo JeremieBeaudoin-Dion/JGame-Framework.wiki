@@ -88,13 +88,8 @@ Now, we only need to implement this getMenu() method.
 private InputActionKeyMap getMenu(){
     HashMap<Integer, Action> actionReleaseMap = new HashMap<>();
 
-    try {
-        // when P is released, play the sound
-        actionPressedMap.put(KeyEvent.VK_P, new Action(new GameEventPlaySound("sound")));
-
-    } catch (NoSuchMethodException e) {
-        e.printStackTrace();
-    }
+    // when P is released, play the sound
+    actionPressedMap.put(KeyEvent.VK_P, new Action(new GameEventPlaySound("sound")));
 
     return new InputActionKeyMap(actionPressedMap, null, null, null);
 }
@@ -103,6 +98,8 @@ private InputActionKeyMap getMenu(){
 So, this InputActionKeyMap takes 4 Maps as arguments: KeyboardPressed, KeyboardReleased, MousePressed and MouseReleased. For our example, we used the KeyboardPressed map (when a key is pressed) for the InputActionKeyMap. We defined our action with the KeyEvent.VK_P (which means the "P" key) and put it on the map. Therefore, every time this key is pressed, our sound will be played.
 
 The same can be done for mouse clicks, objects moving and etc. Do take the time to look at the example already implemented in the Framework. 
+
+The ActionMapHelper provides very useful implementations of such methods. Calling the getAllMouseReleaseActions() for examples returns an InputActionKeyMap with the left and right click already implemented.
 
 
 # A little pause
